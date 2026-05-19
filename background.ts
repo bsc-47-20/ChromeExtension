@@ -107,6 +107,19 @@ async function groupTabsByDomain() {
   }
 }
 
+chrome.tabs.onCreated.addListener(async (tab) => {
+  // Wait a bit for the URL to load
+  setTimeout(() => {
+    groupTabsByDomain()
+  }, 2000)
+})
+
+chrome.commands.onCommand.addListener((command) => {
+  if (command === "group-tabs") {
+    groupTabsByDomain()
+  }
+})
+
 function getDomainFromUrl(url: string): string | null {
   try {
     const urlObj = new URL(url)

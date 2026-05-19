@@ -27,6 +27,15 @@
     "permissions": [
       "tabs",
       "tabGroups"
-    ]
+    ],
+    "commands": {
+      "group-tabs": {
+        "suggested_key": {
+          "default": "Ctrl+Shift+G",
+          "mac": "Command+Shift+G"
+        },
+        "description": "Group tabs by domain"
+      }
+    }
   }
 }
