@@ -1,8 +1,8 @@
 {
   "name": "tab-grouper",
-  "displayName": "Tab grouper",
-  "version": "0.0.1",
-  "description": "tab-grouper",
+  "displayName": "Tab Grouper",
+  "version": "1.0.0",
+  "description": "A simple Chrome extension - group tabs by domain",
   "author": "Christian Maloya",
   "scripts": {
     "dev": "plasmo dev",
@@ -26,7 +26,8 @@
   "manifest": {
     "permissions": [
       "tabs",
-      "tabGroups"
+      "tabGroups",
+      "downloads"
     ],
     "commands": {
       "group-tabs": {
