@@ -1,0 +1,17 @@
+/* popup.scss */
+:root {
+  --plasmo-popup-padding: 0;
+  --plasmo-popup-radius: 24px;
+}
+
+body {
+  background: transparent;
+  margin: 0;
+  padding: 8px;
+}
+
+// This targets the popup container
+.plasmo-csui-container {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+}

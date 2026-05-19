@@ -1,0 +1,12 @@
+/* popup.css */
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+}
+
+/* Make the default popup container transparent */
+#plasmo-csui-app,
+.plasmo-csui-container {
+  background: transparent !important;
+}
