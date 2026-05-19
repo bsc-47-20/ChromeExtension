@@ -120,6 +120,21 @@ chrome.commands.onCommand.addListener((command) => {
   }
 })
 
+const categories = {
+  social: ["facebook.com", "twitter.com", "instagram.com","whatsapp.com"],
+  shopping: ["amazon.com", "ebay.com", "etsy.com"],
+  dev: ["github.com", "stackoverflow.com", "npmjs.com"]
+}
+
+function getCategoryForDomain(domain: string): string {
+  for (const [category, domains] of Object.entries(categories)) {
+    if (domains.includes(domain)) {
+      return category
+    }
+  }
+  return "other"
+}
+
 function getDomainFromUrl(url: string): string | null {
   try {
     const urlObj = new URL(url)
