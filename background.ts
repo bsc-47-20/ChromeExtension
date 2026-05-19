@@ -2,6 +2,24 @@ export {}
 
 console.log("Tab Grouper background script loaded!")
 
+const tabCreationTimes = new Map<number, number>()
+
+// Listen for new tabs to record their creation time
+chrome.tabs.onCreated.addListener((tab) => {
+  if (tab.id) {
+    tabCreationTimes.set(tab.id, Date.now())
+    console.log(`Tab ${tab.id} created at ${new Date(Date.now()).toLocaleString()}`)
+  }
+})
+
+// Optional: Clean up when tabs are removed
+chrome.tabs.onRemoved.addListener((tabId) => {
+  if (tabCreationTimes.has(tabId)) {
+    tabCreationTimes.delete(tabId)
+    console.log(`Cleaned up tracking for tab ${tabId}`)
+  }
+})
+
 // Listen for messages from the popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   console.log("Background received message:", message)
