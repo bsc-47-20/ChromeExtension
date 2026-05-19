@@ -1,3 +1,4 @@
+import "./popup.css"
 import { useState, useEffect } from "react"
 
 function IndexPopup() {
@@ -96,21 +97,40 @@ function IndexPopup() {
   }
 
   async function handleGroupTabs() {
-    setIsGrouping(true)
+  setIsGrouping(true)
+  
+  try {
+    console.log("Sending GROUP_TABS message to background")
     
-    try {
-      await chrome.runtime.sendMessage({ type: "GROUP_TABS" })
-      
+    // Send message with timeout
+    const response = await Promise.race([
+      chrome.runtime.sendMessage({ type: "GROUP_TABS" }),
+      new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Timeout after 5 seconds")), 5000)
+      )
+    ])
+    
+    console.log("Response from background:", response)
+    
+    if (response && response.success) {
+      console.log("Grouping successful")
+      // Wait a bit then refresh stats
       setTimeout(() => {
         loadStats()
         loadStatistics()
         setIsGrouping(false)
       }, 1000)
-    } catch (error) {
-      console.error("Error grouping tabs:", error)
+    } else {
+      console.error("Grouping failed:", response?.error)
       setIsGrouping(false)
+      alert("Failed to group tabs. Check the service worker console for errors.")
     }
+  } catch (error) {
+    console.error("Error sending message:", error)
+    alert("Error: " + error.message)
+    setIsGrouping(false)
   }
+}
 
   async function handleExport() {
     try {

@@ -2,7 +2,7 @@
   "name": "tab-grouper",
   "displayName": "Tab Grouper",
   "version": "1.0.0",
-  "description": "A simple Chrome extension - group tabs by domain",
+  "description": "Group tabs by domain - Automatically organize your browser tabs",
   "author": "Christian Maloya",
   "scripts": {
     "dev": "plasmo dev",
