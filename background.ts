@@ -12,6 +12,13 @@ chrome.tabs.onCreated.addListener((tab) => {
   }
 })
 
+const [searchQuery, setSearchQuery] = useState("")
+
+const filteredTabs = tabs.filter(tab =>
+  tab.title?.toLowerCase().includes(searchQuery.toLowerCase())
+)
+
+
 // Optional: Clean up when tabs are removed
 chrome.tabs.onRemoved.addListener((tabId) => {
   if (tabCreationTimes.has(tabId)) {
